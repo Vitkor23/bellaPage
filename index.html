@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בלה — יועצת משכנתאות ומאמנת כלכלית</title>
+<meta name="description" content="ייעוץ משכנתאות וליווי כלכלי למשפחות: תמהיל, השוואת בנקים, משפרי דיור, עולים חדשים, דירה מקבלן. בעברית, ברוסית ובאנגלית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=PT+Serif:wght@700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Палитра взята из её мира: сливовый фон фотографии, листок 🌿 из её постов, латунь — «деньги, но спокойно». */
+  :root {
+    --plum: #2B1D3A;        /* основной тёмный: текст, шапка, подвал */
+    --plum-soft: #5B4A6E;   /* вторичный текст */
+    --mist: #F3EFF7;        /* фон страницы: светлая сирень */
+    --paper: #FFFFFF;
+    --leaf: #2F6B4F;        /* действие: кнопки, отметки */
+    --leaf-soft: #E3EFE7;
+    --brass: #B8913A;       /* акцент: подчёркивания, цифры */
+    --line: #DDD4E6;
+    --wa: #1FA855;          /* WhatsApp — узнаваемый цвет кнопки */
+    --serif: "Frank Ruhl Libre", "PT Serif", Georgia, serif;
+    --sans: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --r-big: 28px;
+    --r-mid: 16px;
+    --r-small: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--mist); color: var(--plum); font: 400 17px/1.65 var(--sans); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- Шапка ---------- */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(243,239,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+  .brand { font: 700 21px/1.1 var(--serif); text-decoration: none; }
+  .brand small { display: block; font: 400 13px/1.3 var(--sans); color: var(--plum-soft); }
+  nav.links { display: flex; gap: 22px; margin-inline-start: auto; }
+  nav.links a { text-decoration: none; font-size: 15px; color: var(--plum-soft); }
+  nav.links a:hover { color: var(--plum); }
+  .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .langs button { border: 0; background: transparent; padding: 6px 11px; font: 500 13px var(--sans); color: var(--plum-soft); cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--plum); color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; padding: 13px 24px; font: 600 16px var(--sans); text-decoration: none; cursor: pointer; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { filter: brightness(.95); }
+  .btn-quiet { background: transparent; color: var(--plum); border: 1.5px solid var(--plum); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .top .btn { padding: 9px 18px; font-size: 15px; }
+  @media (max-width: 600px) { .brand small { display: none; } .purpose span { font-size: 13px; padding: 9px 4px; } .calc { padding: 26px 20px 22px; } }
+  @media (max-width: 880px) { nav.links { display: none; } .langs { margin-inline-start: auto; } .top .btn span { display: none; } .top .btn { padding: 9px 12px; } }
+
+  /* ---------- Первый экран: фото + живой расчёт ---------- */
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .hero h1 { font: 900 clamp(38px, 5.4vw, 64px)/1.06 var(--serif); margin: 0 0 20px; letter-spacing: -.01em; }
+  .hero .lead { font-size: 19px; color: var(--plum-soft); max-width: 34em; margin: 0 0 28px; }
+  .hero .who { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+  .hero .who img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
+  .hero .who b { display: block; font: 700 20px/1.2 var(--serif); }
+  .hero .who span { color: var(--plum-soft); font-size: 15px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Карточка-расчёт: главный «запоминающийся» элемент страницы */
+  .calc { position: relative; background: var(--plum); color: #fff; border-radius: var(--r-big); padding: 30px 28px 26px; }
+  .calc::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(184,145,58,.35); border-radius: 20px; pointer-events: none; }
+  .calc h2 { font: 700 26px/1.2 var(--serif); margin: 0 0 4px; }
+  .calc .sub { color: #CFC3DD; font-size: 14px; margin: 0 0 18px; }
+  .purpose { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+  .purpose label { position: relative; }
+  .purpose input { position: absolute; opacity: 0; inset: 0; }
+  .purpose span { display: block; text-align: center; padding: 9px 6px; border-radius: var(--r-small); border: 1px solid rgba(255,255,255,.22); font-size: 14px; cursor: pointer; }
+  .purpose input:checked + span { background: var(--brass); border-color: var(--brass); color: var(--plum); font-weight: 600; }
+  .purpose input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+  .field { display: grid; gap: 4px; margin-bottom: 12px; }
+  .field label { font-size: 13px; color: #CFC3DD; }
+  .field input[type="text"] { width: 100%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-small); color: #fff; padding: 11px 13px; font: 500 18px var(--sans); direction: ltr; text-align: end; }
+  .field input[type="text"]:focus { border-color: var(--brass); outline: none; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .range-line { display: flex; justify-content: space-between; font-size: 13px; color: #CFC3DD; }
+  input[type="range"] { width: 100%; accent-color: var(--brass); }
+  .out { margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+  .out .pay { font: 900 46px/1 var(--serif); color: #fff; direction: ltr; text-align: start; unicode-bidi: plaintext; }
+  .out .pay-label { font-size: 13px; color: #CFC3DD; margin-bottom: 6px; }
+  .out p { margin: 8px 0 0; font-size: 14px; }
+  .note-ok { color: #9FE0B8; }
+  .note-warn { color: #F7D27C; }
+  .note-bad { color: #FFAE9C; }
+  .calc .btn-wa { width: 100%; margin-top: 18px; }
+  .calc .fine { font-size: 12px; color: #A999BC; margin: 10px 0 0; }
+  @media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding-top: 32px; } }
+
+  /* ---------- Секции ---------- */
+  section { padding: 72px 0; }
+  section h2.title { font: 700 clamp(30px, 3.6vw, 42px)/1.15 var(--serif); margin: 0 0 12px; }
+  section .intro { color: var(--plum-soft); max-width: 40em; margin: 0 0 36px; }
+  .band { background: var(--paper); }
+
+  /* С чем помогаю — спокойный список, не карточки */
+  .helps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .helps div { padding: 20px 0; border-top: 1px solid var(--line); }
+  .helps h3 { font: 700 21px/1.3 var(--serif); margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
+  .helps h3::before { content: ""; width: 12px; height: 12px; border-radius: 0 50% 0 50%; background: var(--leaf); flex: none; transform: translateY(-1px); }
+  [dir="ltr"] .helps h3::before { border-radius: 50% 0 50% 0; }
+  .helps p { margin: 0; color: var(--plum-soft); }
+  @media (max-width: 760px) { .helps { grid-template-columns: 1fr; } }
+
+  /* Как работаем — настоящая последовательность, поэтому с номерами */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--mist); border-radius: var(--r-mid); padding: 22px 20px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--plum); color: #fff; font: 700 18px var(--serif); margin-bottom: 14px; }
+  .steps h3 { font: 700 19px/1.3 var(--serif); margin: 0 0 6px; }
+  .steps p { margin: 0; font-size: 15px; color: var(--plum-soft); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Из группы WhatsApp */
+  .posts { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  article.post { background: var(--paper); border-radius: var(--r-big); padding: 34px 34px 28px; }
+  article.post .date { font-size: 14px; color: var(--plum-soft); }
+  article.post h3 { font: 700 28px/1.2 var(--serif); margin: 6px 0 16px; }
+  article.post p { margin: 0 0 14px; max-width: 38em; }
+  article.post ul { list-style: none; padding: 0; margin: 0 0 16px; }
+  article.post li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  article.post li::before { content: "🌿"; margin-inline-end: 8px; }
+  article.post blockquote { margin: 18px 0 0; padding: 0; font: 700 22px/1.35 var(--serif); color: var(--leaf); }
+  figure.update { margin: 0; background: var(--paper); border-radius: var(--r-big); padding: 14px; }
+  figure.update img { border-radius: 18px; }
+  figure.update figcaption { padding: 12px 8px 4px; font-size: 15px; color: var(--plum-soft); }
+  figure.update figcaption b { color: var(--plum); display: block; font: 700 19px/1.3 var(--serif); margin-bottom: 2px; }
+  .join { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--plum-soft); }
+  @media (max-width: 900px) { .posts { grid-template-columns: 1fr; } article.post { padding: 26px 22px; } }
+
+  /* Приложение */
+  .app { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; background: var(--leaf-soft); border-radius: var(--r-big); padding: 30px; }
+  .app .key { width: 84px; height: 84px; border-radius: 22px; background: var(--plum); display: grid; place-items: center; }
+  .app h3 { font: 700 26px/1.2 var(--serif); margin: 0 0 6px; }
+  .app p { margin: 0; color: var(--plum-soft); max-width: 44em; }
+  .app .soon { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--leaf); }
+  @media (max-width: 600px) { .app { grid-template-columns: 1fr; } }
+
+  /* Вопросы */
+  details { border-top: 1px solid var(--line); padding: 4px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 16px 0; font: 700 20px/1.35 var(--serif); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 26px/1 var(--sans); color: var(--brass); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--plum-soft); max-width: 46em; }
+  .faq { max-width: 860px; }
+
+  /* Связаться */
+  .contact { background: var(--plum); color: #fff; }
+  .contact .wrap { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+  .contact img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 4px solid var(--brass); }
+  .contact h2 { font: 900 clamp(32px, 4vw, 48px)/1.1 var(--serif); margin: 0 0 12px; }
+  .contact p { color: #D8CDE4; margin: 0 0 24px; max-width: 34em; }
+  .contact .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact .btn-quiet { color: #fff; border-color: #fff; }
+  @media (max-width: 700px) { .contact .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; } .contact .actions { justify-content: center; } .contact img { width: 160px; height: 160px; } }
+
+  footer { background: var(--plum); color: #A999BC; font-size: 13px; padding: 0 0 90px; }
+  footer .wrap { border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
+
+  .float-wa { position: fixed; inset-inline-start: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(31,168,85,.35); }
+  .float-wa svg { width: 30px; height: 30px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" data-i18n="brand">בלה<small>יועצת משכנתאות ומאמנת כלכלית</small></a>
+    <nav class="links" aria-label="ניווט">
+      <a href="#help" data-i18n="nav_help">במה אעזור</a>
+      <a href="#how" data-i18n="nav_how">איך עובדים</a>
+      <a href="#tips" data-i18n="nav_tips">טיפים</a>
+      <a href="#faq" data-i18n="nav_faq">שאלות</a>
+    </nav>
+    <div class="langs" role="group" aria-label="שפה / Язык / Language">
+      <button type="button" data-lang="he" aria-pressed="true">עב</button>
+      <button type="button" data-lang="ru" aria-pressed="false">Рус</button>
+      <button type="button" data-lang="en" aria-pressed="false">En</button>
+    </div>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+      <span data-i18n="wa_short">וואטסאפ</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- ======== Первый экран ======== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="who">
+          <img src="img/isabel.jpg" alt="בלה, יועצת משכנתאות" width="76" height="76" data-i18n-alt="photo_alt">
+          <div><b data-i18n="name">בלה</b><span data-i18n="role">יועצת משכנתאות ומאמנת כלכלית</span></div>
+        </div>
+        <h1 data-i18n="h1">משכנתא שמתאימה לחיים שלכם, ולא רק לבנק</h1>
+        <p class="lead" data-i18n="lead">אני עוזרת למשפחות לבחור תמהיל, להשוות הצעות של בנקים ולעבור את כל הדרך עד המפתח — בלי לחץ ובלי אותיות קטנות. ואחרי זה גם לבנות תקציב בית שמחזיק.</p>
+        <div class="actions">
+          <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            <span data-i18n="cta_write">לכתוב לבלה בוואטסאפ</span>
+          </a>
+          <a class="btn btn-quiet" href="#help" data-i18n="cta_more">במה אני עוזרת</a>
+        </div>
+      </div>
+
+      <form class="calc" id="calc" aria-labelledby="calc-title" onsubmit="return false">
+        <h2 id="calc-title" data-i18n="calc_title">כמה תשלמו בחודש?</h2>
+        <p class="sub" data-i18n="calc_sub">הערכה מהירה. את החישוב המדויק נעשה יחד.</p>
+        <div class="purpose" role="radiogroup" aria-label="מה קונים">
+          <label><input type="radio" name="purpose" value="0.75" checked><span data-i18n="p_first">דירה ראשונה</span></label>
+          <label><input type="radio" name="purpose" value="0.70"><span data-i18n="p_upgrade">משפרי דיור</span></label>
+          <label><input type="radio" name="purpose" value="0.50"><span data-i18n="p_invest">השקעה</span></label>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="price" data-i18n="f_price">מחיר הדירה ₪</label><input type="text" id="price" inputmode="numeric" value="2,000,000" autocomplete="off"></div>
+          <div class="field"><label for="own" data-i18n="f_own">הון עצמי ₪</label><input type="text" id="own" inputmode="numeric" value="600,000" autocomplete="off"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="income" data-i18n="f_income">הכנסה נטו לחודש ₪</label><input type="text" id="income" inputmode="numeric" value="" placeholder="22,000" autocomplete="off"></div>
+          <div class="field"><label for="rate" data-i18n="f_rate">ריבית ממוצעת %</label><input type="text" id="rate" inputmode="decimal" value="4.6" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <div class="range-line"><label for="years" data-i18n="f_years">תקופה</label><span id="years-out">25</span></div>
+          <input type="range" id="years" min="4" max="30" value="25">
+        </div>
+        <div class="out" aria-live="polite">
+          <div class="pay-label" data-i18n="out_label">החזר חודשי משוער</div>
+          <div class="pay" id="pay">₪0</div>
+          <p id="note"></p>
+        </div>
+        <a class="btn btn-wa js-wa-calc" href="#" target="_blank" rel="noopener" data-i18n="calc_cta">לבדוק את המספרים עם בלה</a>
+        <p class="fine" data-i18n="calc_fine">חישוב שפיצר לפי ריבית אחת, בלי הצמדה וביטוחים. לפי כללי בנק ישראל: עד 75% מימון לדירה ראשונה, 70% למשפרי דיור, 50% להשקעה. בנקים לא מאשרים החזר מעל 40% מההכנסה.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======== С чем помогаю ======== -->
+  <section class="band" id="help">
+    <div class="wrap">
+      <h2 class="title" data-i18n="help_title">במה אני עוזרת</h2>
+      <p class="intro" data-i18n="help_intro">כל משפחה מגיעה עם סיפור אחר. הנה המצבים שאני פוגשת הכי הרבה.</p>
+      <div class="helps">
+        <div><h3 data-i18n="h_first">דירה ראשונה</h3><p data-i18n="h_first_p">כמה הון עצמי צריך באמת, כמה הבנק ייתן ואיזה תמהיל מתאים להכנסה שלכם.</p></div>
+        <div><h3 data-i18n="h_compare">השוואת הצעות בנקים</h3><p data-i18n="h_compare_p">מביאים 3–4 הצעות, משווים לפי מה שתשלמו בפועל ולא לפי הריבית בכותרת — ומשתמשים בזה במו״מ.</p></div>
+        <div><h3 data-i18n="h_upgrade">משפרי דיור והלוואת גישור</h3><p data-i18n="h_upgrade_p">קונים לפני שמוכרים? מחשבים כמה גישור צריך, כמה זה עולה בחודש ומה יקרה אם המכירה תתעכב.</p></div>
+        <div><h3 data-i18n="h_olim">עולים חדשים</h3><p data-i18n="h_olim_p">הנחה במס רכישה, משכנתא בזכאות ומה הבנק רוצה לראות כשההכנסה עוד חדשה בארץ.</p></div>
+        <div><h3 data-i18n="h_contractor">דירה מקבלן ודירה בהנחה</h3><p data-i18n="h_contractor_p">לוח תשלומים, הצמדה למדד תשומות הבנייה, גרייס עד המסירה ומימון של עד 90% בדירה בהנחה.</p></div>
+        <div><h3 data-i18n="h_refi">מחזור משכנתא</h3><p data-i18n="h_refi_p">בודקים אם כדאי להחליף מסלולים, כמה תהיה עמלת הפירעון ותוך כמה זמן זה מחזיר את עצמו.</p></div>
+        <div><h3 data-i18n="h_coach">אימון כלכלי למשפחה</h3><p data-i18n="h_coach_p">תקציב שמחזיק, גבולות בלי אשמה, וחיסכון שלא מרגיש כמו עונש.</p></div>
+        <div><h3 data-i18n="h_lang">בשפה שנוח לכם</h3><p data-i18n="h_lang_p">עברית, רוסית או אנגלית — כדי שכל מילה בחוזה תהיה ברורה.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Как работаем ======== -->
+  <section id="how">
+    <div class="wrap">
+      <h2 class="title" data-i18n="how_title">איך זה עובד</h2>
+      <p class="intro" data-i18n="how_intro">ארבעה שלבים, ואני איתכם בכל אחד מהם.</p>
+      <ol class="steps">
+        <li><h3 data-i18n="s1">שיחת היכרות</h3><p data-i18n="s1_p">מספרים מה רוצים לקנות, כמה כסף יש וכמה נכנס כל חודש.</p></li>
+        <li><h3 data-i18n="s2">תמונה מלאה</h3><p data-i18n="s2_p">כמה הבנק ייתן, איזה החזר נוח לכם ואיזה תמהיל מתאים.</p></li>
+        <li><h3 data-i18n="s3">מו״מ מול הבנקים</h3><p data-i18n="s3_p">מבקשים אישורים עקרוניים, משווים ומשפרים את ההצעה.</p></li>
+        <li><h3 data-i18n="s4">עד המפתח</h3><p data-i18n="s4_p">שמאי, ביטוחים, חתימות ושחרור הכסף — בלי להתפספס בדרך.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======== Из группы ======== -->
+  <section class="band" id="tips">
+    <div class="wrap">
+      <h2 class="title" data-i18n="tips_title">מהקבוצה שלי בוואטסאפ</h2>
+      <p class="intro" data-i18n="tips_intro">טיפים ועדכונים שאני משתפת עם המשפחות שאני מלווה.</p>
+      <div class="posts">
+        <article class="post">
+          <div class="date" data-i18n="post1_date">לקראת החופש הגדול</div>
+          <h3 data-i18n="post1_title">איך נכנסים לקיץ קצת יותר מוכנים</h3>
+          <p data-i18n="post1_p1">הכלל הראשון: לשים גבולות לבקשות של הילדים — בלי אשמה. הכלל השני: להגיד ״זה לא מתאים לנו עכשיו״ בלי להתנצל. הכלל השלישי: להיות הורים שלא מתרוקנים כדי להרגיש שהם נותנים מספיק.</p>
+          <p data-i18n="post1_p2">כדי שכל אלה יתקיימו:</p>
+          <ul>
+            <li data-i18n="post1_l1">קובעים תקציב מראש לחופש הגדול</li>
+            <li data-i18n="post1_l2">בוחרים יחד עם הילדים מה באמת חשוב להם</li>
+            <li data-i18n="post1_l3">משלבים פעילויות שלא עולות כסף — ים, פארק, טיולים, משחקים בבית</li>
+            <li data-i18n="post1_l4">משאירים סכום מוגדר לבזבוזים קטנים כמו ארטיק או פיצה</li>
+            <li data-i18n="post1_l5">ואחרי שבחרנו פעילות — עושים אותה בשמחה ובכיף</li>
+          </ul>
+          <blockquote data-i18n="post1_quote">החופש הגדול לא דורש מאיתנו לברוח — הוא מזמין אותנו לבחור.</blockquote>
+        </article>
+        <figure class="update">
+          <img src="img/compensation-2026.jpg" width="1080" height="1026" loading="lazy" alt="אינפוגרפיקה: מתווה הפיצויים לבעלי עסקים — מי זכאי, איך מחושב הפיצוי ומקדמות עד 80%" data-i18n-alt="post2_alt">
+          <figcaption><b data-i18n="post2_title">בעלי עסקים: מתווה הפיצויים אושר</b><span data-i18n="post2_p">מי זכאי, איך מחושב הפיצוי ואיך מבקשים מקדמה של עד 80%. יש שאלות לגבי העסק שלכם? כתבו לי.</span></figcaption>
+        </figure>
+      </div>
+      <div class="join">
+        <span data-i18n="join_text">רוצים לקבל טיפים כאלה? כתבו לי ואצרף אתכם לקבוצה.</span>
+        <a class="btn btn-quiet js-wa-group" href="#" target="_blank" rel="noopener" data-i18n="join_btn">להצטרף לקבוצה</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Приложение ======== -->
+  <section>
+    <div class="wrap">
+      <div class="app">
+        <div class="key" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24"><path fill="#F6C453" d="M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.65-4A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65z"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="app_title">Mafteach — מחשבון משכנתא בכיס</h3>
+          <p data-i18n="app_p">אפליקציה בעברית, ברוסית ובאנגלית: כמה תשלמו, כמה הבנק ייתן, השוואת בנקים, מס רכישה, הטבות לעולים, דירה מקבלן, הלוואת גישור, מחזור ופירעון מוקדם — הכול לפי כללי בנק ישראל והריביות העדכניות.</p>
+          <span class="soon" data-i18n="app_soon">בקרוב ב-Google Play</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Вопросы ======== -->
+  <section class="band" id="faq">
+    <div class="wrap faq">
+      <h2 class="title" data-i18n="faq_title">שאלות שאני שומעת הכי הרבה</h2>
+      <details><summary data-i18n="q1">כמה הון עצמי צריך?</summary><p data-i18n="a1">לפי כללי בנק ישראל: 25% מהמחיר בדירה ראשונה, 30% למשפרי דיור ו-50% בדירה להשקעה. ובנוסף — מס רכישה, עו״ד, תיווך ושמאי, שהבנק לא מממן.</p></details>
+      <details><summary data-i18n="q2">כמה מההכנסה יכול ללכת להחזר?</summary><p data-i18n="a2">בפועל בנקים לא מאשרים החזר מעל 40% מההכנסה הפנויה, ועד 35% זה נוח. ההלוואות האחרות שלכם מורידות את ההכנסה הפנויה.</p></details>
+      <details><summary data-i18n="q3">אני עולה חדש — מה מגיע לי?</summary><p data-i18n="a3">הנחה במס רכישה על דירה יחידה (משנה לפני העלייה ועד 7 שנים אחריה) ומשכנתא בזכאות ממשרד הבינוי. תעודת זכאות מקבלים בחינם בכל בנק למשכנתאות.</p></details>
+      <details><summary data-i18n="q4">למה לא ללכת ישר לבנק?</summary><p data-i18n="a4">הבנק מציע את מה שטוב לבנק. כשמשווים כמה הצעות ויודעים מה לבקש, ההפרש לאורך השנים יכול להגיע לעשרות אלפי שקלים.</p></details>
+      <details><summary data-i18n="q5">מתי כדאי לפנות?</summary><p data-i18n="a5">הכי טוב — לפני שחותמים על חוזה לדירה. כך יודעים מראש כמה אפשר לקחת ולא מתחייבים לסכום שהבנק לא יאשר.</p></details>
+    </div>
+  </section>
+
+  <!-- ======== Связаться ======== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <img src="img/isabel.jpg" alt="" width="220" height="220">
+      <div>
+        <h2 data-i18n="contact_title">בואו נדבר על הבית שלכם</h2>
+        <p data-i18n="contact_p">כתבו לי בוואטסאפ מה אתם מתכננים — ואחזור אליכם עם הצעד הבא.</p>
+        <div class="actions">
+          <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            <span data-i18n="cta_write">לכתוב לבלה בוואטסאפ</span>
+          </a>
+          <a class="btn btn-quiet" href="tel:+972528906611" dir="ltr">+972 52-890-6611</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer">המידע באתר כללי ואינו מהווה ייעוץ אישי או הצעה של בנק. תנאי המשכנתא נקבעים על ידי הבנק.</p>
+  </div>
+</footer>
+
+<a class="float-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<script>
+/* ===== Настройки: всё, что может поменяться, — здесь ===== */
+const PHONE = "972528906611";
+
+/* ===== Тексты на русском и английском. Иврит — прямо в разметке. ===== */
+const T = {
+  ru: {
+    brand: 'Белла<small>Консультант по ипотеке и финансовый коуч</small>',
+    nav_help: "Чем помогу", nav_how: "Как работаем", nav_tips: "Советы", nav_faq: "Вопросы",
+    wa_short: "WhatsApp", name: "Белла", role: "Консультант по ипотеке и финансовый коуч", photo_alt: "Белла, консультант по ипотеке",
+    h1: "Ипотека, которая подходит вашей жизни, а не только банку",
+    lead: "Помогаю семьям выбрать микс, сравнить предложения банков и пройти весь путь до ключей — без давления и мелкого шрифта. А потом — выстроить семейный бюджет, который держится.",
+    cta_write: "Написать Белле в WhatsApp", cta_more: "Чем я помогаю",
+    calc_title: "Сколько вы будете платить в месяц?", calc_sub: "Быстрая оценка. Точный расчёт сделаем вместе.",
+    p_first: "Первая квартира", p_upgrade: "Улучшение", p_invest: "Инвестиция",
+    f_price: "Цена квартиры ₪", f_own: "Свои деньги ₪", f_income: "Доход нетто в месяц ₪", f_rate: "Средняя ставка %", f_years: "Срок",
+    out_label: "Примерный платёж в месяц", calc_cta: "Проверить цифры с Беллой",
+    calc_fine: "Расчёт по Шпицеру с одной ставкой, без индексации и страховок. По правилам Банка Израиля: до 75% для первой квартиры, 70% при улучшении жилья, 50% для инвестиции. Банки не одобряют платёж выше 40% дохода.",
+    help_title: "Чем я помогаю", help_intro: "У каждой семьи своя история. Вот ситуации, с которыми ко мне приходят чаще всего.",
+    h_first: "Первая квартира", h_first_p: "Сколько своих денег нужно на самом деле, сколько даст банк и какой микс подходит вашему доходу.",
+    h_compare: "Сравнение предложений банков", h_compare_p: "Берём 3–4 предложения, сравниваем по тому, сколько вы заплатите на самом деле, а не по ставке в заголовке, — и используем это в переговорах.",
+    h_upgrade: "Улучшение жилья и ссуда-мост", h_upgrade_p: "Покупаете раньше, чем продали? Считаем, сколько нужно моста, сколько это стоит в месяц и что будет, если продажа затянется.",
+    h_olim: "Новые репатрианты", h_olim_p: "Скидка на налог на покупку, льготная ссуда по праву и что банк хочет видеть, когда доход в Израиле ещё новый.",
+    h_contractor: "Квартира от застройщика и по сниженной цене", h_contractor_p: "График платежей, индекс стоимости строительства, отсрочка до ключей и финансирование до 90% для «квартиры по сниженной цене».",
+    h_refi: "Рефинансирование", h_refi_p: "Проверяем, стоит ли менять треки, какой будет комиссия за досрочное погашение и за сколько это окупится.",
+    h_coach: "Финансовый коучинг для семьи", h_coach_p: "Бюджет, который держится, границы без чувства вины и сбережения, которые не ощущаются как наказание.",
+    h_lang: "На удобном вам языке", h_lang_p: "Иврит, русский или английский — чтобы каждое слово в договоре было понятным.",
+    how_title: "Как это работает", how_intro: "Четыре шага, и я рядом на каждом.",
+    s1: "Знакомство", s1_p: "Рассказываете, что хотите купить, сколько есть денег и какой доход каждый месяц.",
+    s2: "Полная картина", s2_p: "Сколько даст банк, какой платёж вам комфортен и какой микс подходит.",
+    s3: "Переговоры с банками", s3_p: "Получаем предварительные одобрения, сравниваем и улучшаем предложение.",
+    s4: "До ключей", s4_p: "Оценщик, страховки, подписи и выдача денег — ничего не упустим по дороге.",
+    tips_title: "Из моей группы в WhatsApp", tips_intro: "Советы и новости, которыми я делюсь с семьями, которых сопровождаю.",
+    post1_date: "Перед большими летними каникулами", post1_title: "Как войти в лето чуть более подготовленными",
+    post1_p1: "Правило первое: ставить границы детским просьбам — без чувства вины. Правило второе: говорить «нам это сейчас не подходит» и не извиняться. Правило третье: быть родителями, которые не опустошают себя, чтобы почувствовать, что дают достаточно.",
+    post1_p2: "Чтобы всё это получилось:",
+    post1_l1: "Заранее определяем бюджет на каникулы", post1_l2: "Вместе с детьми выбираем, что для них действительно важно",
+    post1_l3: "Добавляем занятия, которые ничего не стоят, — море, парк, прогулки, игры дома", post1_l4: "Оставляем определённую сумму на мелкие траты вроде мороженого или пиццы",
+    post1_l5: "А когда выбрали занятие — делаем его с радостью и удовольствием",
+    post1_quote: "Каникулы не требуют от нас убегать — они приглашают нас выбирать.",
+    post2_alt: "Инфографика: компенсации для бизнеса — кто имеет право, как считается компенсация и аванс до 80%",
+    post2_title: "Владельцам бизнеса: утверждён план компенсаций", post2_p: "Кто имеет право, как считается компенсация и как попросить аванс до 80%. Есть вопросы по вашему бизнесу? Напишите мне.",
+    join_text: "Хотите получать такие советы? Напишите мне — добавлю вас в группу.", join_btn: "Вступить в группу",
+    app_title: "Mafteach — ипотечный калькулятор в кармане",
+    app_p: "Приложение на иврите, русском и английском: сколько платить, сколько даст банк, сравнение банков, налог на покупку, льготы для репатриантов, квартира от застройщика, ссуда-мост, рефинансирование и досрочное погашение — по правилам Банка Израиля и свежим ставкам.",
+    app_soon: "Скоро в Google Play",
+    faq_title: "Вопросы, которые я слышу чаще всего",
+    q1: "Сколько нужно своих денег?", a1: "По правилам Банка Израиля: 25% цены для первой квартиры, 30% при улучшении жилья и 50% для инвестиции. И сверху — налог на покупку, адвокат, маклер и оценщик: банк их не финансирует.",
+    q2: "Какая часть дохода может уходить на платёж?", a2: "На практике банки не одобряют платёж выше 40% свободного дохода, до 35% — комфортно. Другие ваши кредиты уменьшают свободный доход.",
+    q3: "Я новый репатриант — что мне положено?", a3: "Скидка на налог на покупку единственной квартиры (от года до алии до 7 лет после) и льготная ссуда по праву от Министерства строительства. Справку о праве бесплатно выдаёт любой ипотечный банк.",
+    q4: "Почему не пойти сразу в банк?", a4: "Банк предлагает то, что выгодно банку. Когда сравниваешь несколько предложений и знаешь, что просить, разница за годы может составить десятки тысяч шекелей.",
+    q5: "Когда лучше обратиться?", a5: "Лучше всего — до подписания договора на квартиру. Так заранее понятно, сколько можно взять, и вы не обязуетесь на сумму, которую банк не одобрит.",
+    contact_title: "Давайте поговорим о вашем доме", contact_p: "Напишите мне в WhatsApp, что вы планируете, — и я вернусь к вам со следующим шагом.",
+    footer: "Информация на сайте общая и не является личной консультацией или предложением банка. Условия ипотеки определяет банк.",
+    wa_msg: "Здравствуйте, Белла! Хочу посоветоваться по ипотеке.",
+    wa_group: "Здравствуйте, Белла! Добавьте меня, пожалуйста, в вашу группу с советами.",
+    wa_calc: "Здравствуйте, Белла! Посчитал(а) на вашем сайте: квартира {price} ₪, свои деньги {own} ₪, срок {years} лет. Хочу проверить вместе с вами.",
+    n_short: "Не хватает своих денег: банк даст до {ltv}% цены, нужно ещё около {gap} ₪.",
+    n_none: "Своих денег хватает на всю квартиру — ипотека не нужна.",
+    n_ok: "Платёж — {pti}% дохода. Это комфортно.",
+    n_tight: "Платёж — {pti}% дохода: близко к пределу 40%.",
+    n_bad: "Платёж — {pti}% дохода: банки не одобряют выше 40%.",
+    n_loan: "Ипотека {loan} ₪. Добавьте доход — проверим, одобрит ли банк.",
+    years_unit: "лет"
+  },
+  en: {
+    brand: 'Bella<small>Mortgage advisor and financial coach</small>',
+    nav_help: "How I help", nav_how: "How it works", nav_tips: "Tips", nav_faq: "Questions",
+    wa_short: "WhatsApp", name: "Bella", role: "Mortgage advisor and financial coach", photo_alt: "Bella, mortgage advisor",
+    h1: "A mortgage that fits your life, not just the bank",
+    lead: "I help families choose a mix, compare bank offers and get all the way to the keys — no pressure and no fine print. And then build a household budget that actually holds.",
+    cta_write: "Message Bella on WhatsApp", cta_more: "How I help",
+    calc_title: "How much will you pay per month?", calc_sub: "A quick estimate. We will do the exact numbers together.",
+    p_first: "First home", p_upgrade: "Upgrading", p_invest: "Investment",
+    f_price: "Apartment price ₪", f_own: "Your own money ₪", f_income: "Net monthly income ₪", f_rate: "Average rate %", f_years: "Term",
+    out_label: "Estimated monthly payment", calc_cta: "Check these numbers with Bella",
+    calc_fine: "Spitzer calculation at one rate, without CPI linkage or insurance. Bank of Israel rules: up to 75% for a first home, 70% when upgrading, 50% for an investment. Banks do not approve payments above 40% of income.",
+    help_title: "How I help", help_intro: "Every family comes with its own story. These are the situations I see most often.",
+    h_first: "First home", h_first_p: "How much of your own money you really need, how much the bank will give and which mix fits your income.",
+    h_compare: "Comparing bank offers", h_compare_p: "We get 3–4 offers, compare what you will actually pay rather than the headline rate — and use it to negotiate.",
+    h_upgrade: "Upgrading and bridge loans", h_upgrade_p: "Buying before you sell? We work out how much bridge you need, what it costs per month and what happens if the sale is delayed.",
+    h_olim: "New immigrants", h_olim_p: "The purchase-tax discount, the eligibility loan, and what the bank wants to see when your Israeli income is still new.",
+    h_contractor: "New-build and discounted apartments", h_contractor_p: "Payment schedules, the construction cost index, grace until delivery and up to 90% financing for discounted apartments.",
+    h_refi: "Refinancing", h_refi_p: "We check whether switching tracks is worth it, what the early repayment fee will be and how soon it pays off.",
+    h_coach: "Financial coaching for families", h_coach_p: "A budget that holds, boundaries without guilt, and saving that does not feel like a punishment.",
+    h_lang: "In the language you prefer", h_lang_p: "Hebrew, Russian or English — so every word in the contract is clear.",
+    how_title: "How it works", how_intro: "Four steps, and I am with you at each one.",
+    s1: "Getting to know you", s1_p: "You tell me what you want to buy, how much money you have and what comes in each month.",
+    s2: "The full picture", s2_p: "How much the bank will give, what payment is comfortable and which mix fits.",
+    s3: "Negotiating with banks", s3_p: "We get approvals in principle, compare and improve the offer.",
+    s4: "All the way to the keys", s4_p: "Appraiser, insurance, signatures and releasing the money — nothing slips through.",
+    tips_title: "From my WhatsApp group", tips_intro: "Tips and updates I share with the families I work with.",
+    post1_date: "Before the summer holidays", post1_title: "How to start the summer a little more prepared",
+    post1_p1: "Rule one: set limits on the children's requests — without guilt. Rule two: say “this doesn't suit us right now” without apologising. Rule three: be parents who don't empty themselves out to feel they are giving enough.",
+    post1_p2: "To make all of this happen:",
+    post1_l1: "Set a budget for the holidays in advance", post1_l2: "Choose together with the children what really matters to them",
+    post1_l3: "Mix in activities that cost nothing — the beach, the park, walks, games at home", post1_l4: "Keep a set amount for small treats like ice lollies or pizza",
+    post1_l5: "And once you have chosen an activity — enjoy it fully",
+    post1_quote: "The summer holiday doesn't ask us to escape — it invites us to choose.",
+    post2_alt: "Infographic: the business compensation plan — who qualifies, how it is calculated and advances of up to 80%",
+    post2_title: "Business owners: the compensation plan is approved", post2_p: "Who qualifies, how compensation is calculated and how to request an advance of up to 80%. Questions about your business? Write to me.",
+    join_text: "Want tips like these? Write to me and I will add you to the group.", join_btn: "Join the group",
+    app_title: "Mafteach — a mortgage calculator in your pocket",
+    app_p: "An app in Hebrew, Russian and English: how much you will pay, how much the bank will give, bank comparison, purchase tax, benefits for new immigrants, new-build apartments, bridge loans, refinancing and early repayment — by Bank of Israel rules and current rates.",
+    app_soon: "Coming soon to Google Play",
+    faq_title: "The questions I hear most",
+    q1: "How much of my own money do I need?", a1: "By Bank of Israel rules: 25% of the price for a first home, 30% when upgrading and 50% for an investment. On top of that come purchase tax, lawyer, broker and appraiser, which the bank does not finance.",
+    q2: "How much of my income can go to the payment?", a2: "In practice banks do not approve payments above 40% of disposable income; up to 35% is comfortable. Your other loans reduce disposable income.",
+    q3: "I am a new immigrant — what am I entitled to?", a3: "A purchase-tax discount on an only apartment (from a year before aliyah to 7 years after) and an eligibility loan from the Ministry of Housing. Any mortgage bank issues the eligibility certificate for free.",
+    q4: "Why not go straight to the bank?", a4: "The bank offers what is good for the bank. When you compare several offers and know what to ask for, the difference over the years can reach tens of thousands of shekels.",
+    q5: "When is the best time to get in touch?", a5: "Ideally before you sign a contract for the apartment. That way you know in advance how much you can borrow and don't commit to an amount the bank will not approve.",
+    contact_title: "Let's talk about your home", contact_p: "Write to me on WhatsApp about what you are planning — and I will come back to you with the next step.",
+    footer: "The information on this site is general and is not personal advice or a bank offer. Mortgage terms are set by the bank.",
+    wa_msg: "Hello Bella! I would like advice about a mortgage.",
+    wa_group: "Hello Bella! Please add me to your tips group.",
+    wa_calc: "Hello Bella! I calculated on your site: apartment ₪{price}, own money ₪{own}, term {years} years. I would like to check it with you.",
+    n_short: "Not enough own money: the bank gives up to {ltv}% of the price, you need about ₪{gap} more.",
+    n_none: "Your own money covers the whole apartment — no mortgage needed.",
+    n_ok: "The payment is {pti}% of income. That is comfortable.",
+    n_tight: "The payment is {pti}% of income — close to the 40% limit.",
+    n_bad: "The payment is {pti}% of income — banks do not approve above 40%.",
+    n_loan: "Mortgage ₪{loan}. Add your income to check whether the bank will approve.",
+    years_unit: "years"
+  },
+  he: {
+    wa_msg: "שלום בלה! אשמח להתייעץ לגבי משכנתא.",
+    wa_group: "שלום בלה! אשמח להצטרף לקבוצת הטיפים שלך.",
+    wa_calc: "שלום בלה! חישבתי באתר שלך: דירה ב-{price} ₪, הון עצמי {own} ₪, תקופה {years} שנים. אשמח לבדוק את זה איתך.",
+    n_short: "חסר הון עצמי: הבנק יממן עד {ltv}% מהמחיר, צריך עוד כ-{gap} ₪.",
+    n_none: "ההון העצמי מכסה את כל הדירה — אין צורך במשכנתא.",
+    n_ok: "ההחזר הוא {pti}% מההכנסה. זה בנוח.",
+    n_tight: "ההחזר הוא {pti}% מההכנסה — קרוב לתקרה של 40%.",
+    n_bad: "ההחזר הוא {pti}% מההכנסה — מעל 40% הבנקים לא מאשרים.",
+    n_loan: "משכנתא של {loan} ₪. הוסיפו הכנסה כדי לבדוק אם הבנק יאשר.",
+    years_unit: "שנים"
+  }
+};
+
+/* Иврит берём из самой страницы, чтобы можно было вернуться к нему после переключения. */
+const HE = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { HE[el.dataset.i18n] = el.innerHTML; });
+document.querySelectorAll("[data-i18n-alt]").forEach(el => { HE[el.dataset.i18nAlt] = el.alt; });
+const TITLES = { he: document.title, ru: "Белла — консультант по ипотеке и финансовый коуч", en: "Bella — mortgage advisor and financial coach" };
+
+let lang = "he";
+const t = key => (lang === "he" ? (T.he[key] ?? HE[key]) : (T[lang][key] ?? HE[key])) ?? "";
+
+function setLang(l) {
+  lang = T[l] ? l : "he";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.title = TITLES[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  setWaLinks();
+  calc();
+}
+
+const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+function setWaLinks() {
+  document.querySelectorAll(".js-wa").forEach(a => a.href = wa(t("wa_msg")));
+  document.querySelectorAll(".js-wa-group").forEach(a => a.href = wa(t("wa_group")));
+}
+
+/* ===== Мини-калькулятор ===== */
+const $ = id => document.getElementById(id);
+/* Суммы — только цифры (запятые — разделители тысяч). Ставка — запятая или точка как десятичный знак. */
+const num = s => Number(String(s).replace(/\D/g, "")) || 0;
+const dec = s => Number(String(s).replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+
+function calc() {
+  const ltv = Number(document.querySelector('input[name="purpose"]:checked').value);
+  const price = num($("price").value), own = num($("own").value), income = num($("income").value);
+  const rate = dec($("rate").value) / 100 / 12, years = Number($("years").value), n = years * 12;
+  $("years-out").textContent = `${years} ${t("years_unit")}`;
+  const need = price * (1 - ltv);
+  const loan = Math.max(0, Math.min(price - own, price * ltv));
+  const pay = loan <= 0 ? 0 : rate === 0 ? loan / n : loan * rate / (1 - Math.pow(1 + rate, -n));
+  $("pay").textContent = `₪${fmt(pay)}`;
+  const note = $("note");
+  let cls = "", text = "";
+  if (price <= 0) { text = ""; }
+  else if (own >= price) { cls = "note-ok"; text = t("n_none"); }
+  else if (own < need) { cls = "note-bad"; text = fill(t("n_short"), { ltv: Math.round(ltv * 100), gap: fmt(need - own) }); }
+  else if (income > 0) {
+    const pti = Math.round(pay / income * 100);
+    cls = pti > 40 ? "note-bad" : pti > 35 ? "note-warn" : "note-ok";
+    text = fill(t(pti > 40 ? "n_bad" : pti > 35 ? "n_tight" : "n_ok"), { pti });
+  } else { cls = "note-warn"; text = fill(t("n_loan"), { loan: fmt(loan) }); }
+  note.className = cls; note.textContent = text;
+  document.querySelector(".js-wa-calc").href = wa(fill(t("wa_calc"), { price: fmt(price), own: fmt(own), years }));
+}
+
+/* Красивые тысячи прямо при вводе: 2000000 → 2,000,000 */
+["price", "own", "income"].forEach(id => {
+  $(id).addEventListener("input", e => {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+    e.target.value = digits ? Number(digits).toLocaleString("en-US") : "";
+    calc();
+  });
+});
+$("rate").addEventListener("input", calc);
+$("years").addEventListener("input", calc);
+document.querySelectorAll('input[name="purpose"]').forEach(r => r.addEventListener("change", calc));
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || "he");
+</script>
+</body>
+</html>
